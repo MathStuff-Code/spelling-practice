@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spelling Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stone Inventory</title>
 
 <style>
 * {
@@ -13,250 +13,181 @@
 
 body {
     margin: 0;
-    padding: 12px;
-    background: #f0f2f5;
+    padding: 28px;
     font-family: Arial, sans-serif;
-    color: #222;
+    background: #f4f6f8;
+    color: #263238;
 }
 
 .container {
-    max-width: 650px;
+    max-width: 1450px;
     margin: auto;
 }
 
-header {
-    text-align: center;
-    padding: 15px;
+.header {
+    margin-bottom: 25px;
 }
 
-header h1 {
-    margin: 5px;
+.header h1 {
+    margin: 0;
     font-size: 30px;
 }
 
-header p {
-    color: #666;
+.header p {
+    color: #718096;
+    margin-top: 8px;
 }
 
-.panel {
+.search-area,
+.inventory {
     background: white;
-    padding: 18px;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px #00000012;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px #0000000a;
 }
 
-.hidden {
-    display: none !important;
-}
-
-.lesson-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-}
-
-.lesson-button {
-    padding: 18px 5px;
-    border: none;
-    border-radius: 9px;
-    background: #222;
-    color: white;
-    font-size: 20px;
+.search-area label {
+    display: block;
     font-weight: bold;
-    cursor: pointer;
+    margin-bottom: 10px;
 }
 
-.lesson-button:active {
-    background: #444;
-}
-
-.lesson-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 18px;
-}
-
-.back-button {
-    border: none;
-    background: #e5e5e5;
-    padding: 12px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.progress {
-    color: #666;
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.word-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.word-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 48px;
-}
-
-.status {
-    width: 55px;
-    min-width: 55px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.status.correct {
-    color: #0875dc;
-    font-size: 20px;
-}
-
-.status.wrong {
-    color: #e33434;
-}
-
-.retry-button {
-    min-width: 62px;
-    padding: 10px 4px;
-    border: none;
-    border-radius: 6px;
-    background: #e33434;
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.word-input {
-    flex: 1;
-    min-width: 0;
+#searchInput {
     width: 100%;
-    height: 46px;
-    padding: 10px;
-    border: 2px solid #222;
+    padding: 14px;
+    border: 1px solid #d5dce3;
     border-radius: 7px;
-    background: #222;
-    color: white;
-    font-size: 17px;
+    font-size: 16px;
     outline: none;
 }
 
-.word-input:focus {
-    border-color: #1685e5;
+#searchInput:focus {
+    border-color: #2563eb;
 }
 
-.word-input:disabled {
-    opacity: 1;
-    background: #222;
-    color: #ddd;
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 18px;
 }
 
-.listen-button {
-    width: 46px;
-    min-width: 46px;
-    height: 46px;
-    border: none;
-    border-radius: 7px;
-    background: #e5e5e5;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.sentence-button {
-    min-width: 82px;
-    height: 46px;
-    padding: 0 9px;
-    border: none;
-    border-radius: 7px;
-    background: #dceeff;
-    color: #075ca8;
-    font-size: 13px;
+.filter-group label {
+    display: block;
     font-weight: bold;
-    cursor: pointer;
+    margin-bottom: 8px;
 }
 
-.listen-button:active,
-.sentence-button:active {
-    filter: brightness(0.9);
-}
-
-.check-all {
+.filter-group select {
     width: 100%;
-    margin-top: 22px;
-    padding: 17px;
-    background: #0875dc;
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    border: none;
-    border-radius: 9px;
+    padding: 13px;
+    border: 1px solid #d5dce3;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
     cursor: pointer;
 }
 
-.result-letters {
-    margin-top: 5px;
-    padding: 9px;
-    background: #222;
-    border-radius: 7px;
-    font-size: 18px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    overflow-wrap: anywhere;
-    min-height: 38px;
+.reset-btn {
+    margin-top: 15px;
+    padding: 11px 18px;
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
 }
 
-.good-letter {
-    color: #1685ff;
+.reset-btn:hover {
+    background: #1e293b;
 }
 
-.bad-letter {
-    color: #ff4545;
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
 }
 
-.complete-message {
-    text-align: center;
-    color: #0875dc;
+.inventory-header h2 {
+    margin: 0;
     font-size: 20px;
-    font-weight: bold;
-    margin-top: 20px;
 }
 
-@media(max-width: 400px) {
+#resultCount {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    background: #f1f5f9;
+    color: #475569;
+    text-align: left;
+    padding: 14px 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0f3;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.serial {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #94a3b8;
+}
+
+@media(max-width: 600px) {
     body {
-        padding: 8px;
+        padding: 14px;
     }
 
-    .panel {
-        padding: 11px;
+    .header h1 {
+        font-size: 24px;
     }
 
-    .lesson-grid {
-        gap: 7px;
+    .inventory,
+    .search-area {
+        padding: 14px;
     }
 
-    .lesson-button {
-        padding: 15px 3px;
+    .filters {
+        grid-template-columns: 1fr;
     }
 
-    .status {
-        width: 45px;
-        min-width: 45px;
+    th, td {
+        padding: 12px 10px;
     }
 
-    .retry-button {
-        min-width: 55px;
-        font-size: 11px;
-    }
-
-    .word-row {
-        gap: 5px;
+    .inventory-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 </style>
@@ -266,900 +197,405 @@ header p {
 
 <div class="container">
 
-<header>
-    <h1>Spelling Practice</h1>
-    <p>Listen, spell, and learn!</p>
-</header>
+    <div class="header">
+        <h1>Stone Inventory</h1>
+        <p>Stone Profile Management</p>
+    </div>
 
-<!-- HOME PAGE -->
+    <!-- SEARCH AND FILTERS -->
 
-<div id="homePage" class="panel">
+    <div class="search-area">
 
-    <h2>Select a Lesson</h2>
-    <p>Choose a letter to begin.</p>
+        <label for="searchInput">
+            Search by Serial Number
+        </label>
 
-    <div class="lesson-grid" id="lessonGrid"></div>
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Enter Serial Number..."
+            oninput="searchInventory()"
+        >
 
-</div>
+        <div class="filters">
 
-<!-- LESSON PAGE -->
+            <div class="filter-group">
+                <label for="locationFilter">
+                    Filter by Location
+                </label>
 
-<div id="lessonPage" class="panel hidden">
+                <select
+                    id="locationFilter"
+                    onchange="searchInventory()"
+                >
+                    <option value="">All Locations</option>
+                </select>
+            </div>
 
-    <div class="lesson-heading">
+            <div class="filter-group">
+                <label for="nameFilter">
+                    Filter by Name
+                </label>
 
-        <button class="back-button" onclick="goHome()">
-            ← Lessons
+                <select
+                    id="nameFilter"
+                    onchange="searchInventory()"
+                >
+                    <option value="">All Names</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button
+            onclick="resetFilters()"
+            class="reset-btn"
+        >
+            Clear Filters
         </button>
-
-        <h2 id="lessonTitle">Lesson A</h2>
-
-        <span class="progress" id="progress">
-            0 / 20
-        </span>
 
     </div>
 
-    <div class="word-list" id="wordList"></div>
+    <!-- INVENTORY TABLE -->
 
-    <button class="check-all" onclick="checkAll()">
-        Check Spelling
-    </button>
+    <div class="inventory">
 
-    <div id="completeMessage" class="complete-message"></div>
+        <div class="inventory-header">
+            <h2>Stone Profiles</h2>
+            <span id="resultCount"></span>
+        </div>
 
-</div>
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Serial Number</th>
+                        <th>Name</th>
+                        <th>Finishs</th>
+                        <th>Avg Size</th>
+                        <th>Qty</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+
+                <tbody id="inventoryBody"></tbody>
+
+            </table>
+
+        </div>
+    </div>
 
 </div>
 
 <script>
 
-// ====================================
-// SPELLING WORDS
-// ====================================
+// =====================================
+// STONE INVENTORY DATA
+// =====================================
 
-const lessons = {
-    "A": {
-        "words": [
-            "top",
-            "but",
-            "and",
-            "cat",
-            "red",
-            "six",
-            "all",
-            "my",
-            "not",
-            "ten",
-            "hat",
-            "be",
-            "am",
-            "is",
-            "bed",
-            "run",
-            "ran",
-            "go",
-            "do",
-            "did"
-        ],
-        "sentences": [
-            "Start from the top and count the words.",
-            "You can do that but be careful.",
-            "Christ is all, and in all .--Colossians 3:11",
-            "A cat can eat a rat.--Webster's Bluebacked Speller",
-            "The sky is red.",
-            "Lincoln read the Bible through six times during his youth.",
-            "God is with me at all times.--McGuffey Primer",
-            "My mother teaches me good things.",
-            "Do not withhold good.--Proverbs 3:27",
-            "A dime is worth ten cents. A shilling is worth ten pence.",
-            "Abraham Lincoln removed his top hat to pray.",
-            "If you walk with wise men you will be wise.--Proverbs 13:20",
-            "He is ten and I am six.",
-            "The cat is purring.",
-            "My bed is a little boat.--Robert Louis Stevenson.",
-            "All rivers run into the sea, and yet the sea is not full.--Ecclesiastes 1:7",
-            "All six boys ran up a hill.",
-            "You can go play after lunch.",
-            "I cannot what I will not do.--Shakespeare",
-            "Today, I do; yesterday, I did."
-        ]
-    },
-    "B": {
-        "words": [
-            "tan",
-            "can",
-            "so",
-            "no",
-            "pet",
-            "a",
-            "an",
-            "the",
-            "good",
-            "last",
-            "bag",
-            "beg",
-            "big",
-            "bog",
-            "bug",
-            "fish",
-            "odd",
-            "hill",
-            "hit",
-            "step"
-        ],
-        "sentences": [
-            "In Oregon it rains so much that we do not tan, we rust.",
-            "I can do it!",
-            "I am so glad you want to learn to read.",
-            "No cat is the mother to puppies.",
-            "The maple is a dainty maid, the pet of all the wood.",
-            "A bad boy has woe.--McGuffey Primer",
-            "The cat sees an old dog.",
-            "Do not walk in the way of evil.--Proverbs 4:14b",
-            "Good children must fear God all day.--New England Primer",
-            "Christians never see each other for the last time.",
-            "Give me the tan paper bag.",
-            "My teacher says I should not beg.",
-            "The little hills were so big to me.",
-            "No, I must not let them bog me down with too much work.",
-            "My pet is as snug as a bug in a rug.",
-            "I see a fish.",
-            "An unusual fish can be called an odd fish.",
-            "I ran to the top of the hill.",
-            "That was a good base hit.",
-            "The first step is harder that the last step."
-        ]
-    },
-    "C": {
-        "words": [
-            "in",
-            "by",
-            "out",
-            "to",
-            "into",
-            "up",
-            "on",
-            "over",
-            "at",
-            "of",
-            "I",
-            "me",
-            "you",
-            "he",
-            "him",
-            "she",
-            "her",
-            "it",
-            "we",
-            "us"
-        ],
-        "sentences": [
-            "The dog is in the kennel.",
-            "The dog is by the kennel.",
-            "The dog comes out the door of the kennel.",
-            "He goes back to the kennel.",
-            "He crawls into it.",
-            "He climbs up the kennel.",
-            "He is on the kennel.",
-            "He jumps over it.",
-            "The dog is at the kennel.",
-            "This is the dennel of the dog.",
-            "Use the word I if it is something you do.",
-            "Use the word me if it is something you receive.",
-            "You refers to the person you are talking to directly.",
-            "He refers to a male who does something.",
-            "Him refers to a male who receives something.",
-            "She refers to a female who does something.",
-            "Her refers to a female who receives something.",
-            "It refers to a thing that is not a person.",
-            "We refers to you and I doing the action.",
-            "Us refers to you and I receiving the action."
-        ]
-    },
-    "D": {
-        "words": [
-            "man",
-            "boy",
-            "book",
-            "dog",
-            "home",
-            "school",
-            "street",
-            "mother",
-            "time",
-            "hand",
-            "make",
-            "jump",
-            "say",
-            "play",
-            "are",
-            "must",
-            "was",
-            "has",
-            "have",
-            "had"
-        ],
-        "sentences": [
-            "In a calm sea every man is a pilot.--John Ray,1705",
-            "When does a boy become a man?",
-            "This Book will keep you from sin or sin will keep you from this Book.--D.L.Moody",
-            "A barking dog seldom bites.",
-            "There is no place like home.",
-            "School at home is good. --New England Primer",
-            "An old unpainted fence staggered down the winding street.",
-            "No man is poor who has had a godly mother.--Abraham Lincoln",
-            "You may delay, but time will not.--Poor Richard's Almanack",
-            "The hand that rocks the cradle rules the world.",
-            "I did not make the world out of nothing, but God did.",
-            "May we jump rope this sunny day?",
-            "The deeds we do, the words we say, are all reserved for Judgment Day.",
-            "You must play quietly when the baby is sleeping.",
-            "What we are in more important than what we do.--Hudson Taylor",
-            "Boys and girls must not be rude in play.--McGuffey Primer",
-            "Long ago the man was a little boy.",
-            "The boy has no time to play.",
-            "Words have more power that atom bombs.",
-            "I have had more trouble with myself thatn with any other man.--D.L.Moody"
-        ]
-    },
-    "E": {
-        "words": [
-            "thick",
-            "look",
-            "see",
-            "may",
-            "this",
-            "your",
-            "bad",
-            "love",
-            "short",
-            "wave",
-            "ring",
-            "kill",
-            "toy",
-            "like",
-            "will",
-            "fun",
-            "trade",
-            "robe",
-            "wash",
-            "baby"
-        ],
-        "sentences": [
-            "He likes a thick rug.",
-            "Father, I am weak, but You look into my heart and be my help.--H.C.Andersen",
-            "Christians may not see eye to eye, but they can walk arm in arm.",
-            "You may not play with bad boys.",
-            "Do you understand this?",
-            "Trust in the Lord with all your heart.--King Solomon, Proverbs 3:5",
-            "After my bad fall she comforted me.",
-            "Love of self may lead us to pray, but love of God leads us to praise.",
-            "I am tall to a grasshopper and short to a giant.",
-            "Please wave to us on the hill.",
-            "She lost her diamond ring down the drain.",
-            "Thou shall not kill.",
-            "Get the soft toy for the baby.",
-            "The child's tear flows like the dew-drop on the rose.",
-            "To will is not enough; we must do.--J. Goethe",
-            "We had fun with the baby.",
-            "Can we make a trade?",
-            "Please send my red and green robe.",
-            "Wash your hands before you eat.",
-            "The cold baby needs a blanket."
-        ]
-    },
-    "F": {
-        "words": [
-            "old",
-            "little",
-            "hot",
-            "cold",
-            "green",
-            "ice",
-            "long",
-            "wild",
-            "sea",
-            "flat",
-            "bread",
-            "child",
-            "star",
-            "day",
-            "wall",
-            "milk",
-            "hair",
-            "shot",
-            "floor",
-            "land"
-        ],
-        "sentences": [
-            "Do not grow old before your time.",
-            "Great oaks from little acorns grow.",
-            "Hot words make cool friends.",
-            "Will we fish if it is cold?",
-            "A hedge between keeps friendship green.",
-            "Steam, ice, and water; these three are one.",
-            "Old sins cast long shadows.",
-            "Who set the wild donkey free?--Job 39:5",
-            "He that cannot pray, let him go to sea, and there he will learn.",
-            "His bike has a flat tire.",
-            "Man shall not live by bread alone.",
-            "Even a child is known by his doings.--King Solomon, Proverbs 20:11",
-            "Twinkle, twinkle, little star, God has placed you where you are.",
-            "My joy is in God all the day.--Thomas Dilworth",
-            "No wall is high enough, no army strong enough to prevent God's judgment.",
-            "You can't hide a piece of broccoli in a glass of milk.",
-            "If you Mom is mad at your Dad, don't let her brush your hair.",
-            "As the boy ran, Jonathon shot an arrow behind him.",
-            "The boy can sit on the floor",
-            "Woe to the land that is governed by a child!--William Shakespeare, Richard III"
-        ]
-    },
-    "G": {
-        "words": [
-            "ask",
-            "let",
-            "then",
-            "gas",
-            "read",
-            "for",
-            "yes",
-            "door",
-            "now",
-            "lot",
-            "bacon",
-            "live",
-            "live",
-            "heat",
-            "box",
-            "three",
-            "if",
-            "stand",
-            "come",
-            "wing"
-        ],
-        "sentences": [
-            "Ask God's blessing on your work, but don't ask Him to do it for you.--F.Robson",
-            "Gravity will let you down.",
-            "Pride comes, them comes shame.--King Solomon, Proverbs 11:2",
-            "We will get gas for the car today.",
-            "Read the Bible, and you will live and die a better man.--A.Lincoln",
-            "Obey your parents in the Lord for this is right. Apostle Paul--Ephesians 6:1",
-            "Yes, you may go, but not yet.",
-            "When one door shuts, another opens.",
-            "Eternity is an everlasting now.",
-            "A friend is a lot of things, but a critic he isn't.--Bern Williams",
-            "We had bacon and eggs for breakfast.",
-            "I have a live baby chicken.",
-            "In God we live, and move, and have our being.--Apostle Paul, Acts 17:28",
-            "Heat no a furnace for your foe so hot that it does singe yourself.--Shakespeare",
-            "I put the pin on my tin box.--Webster's Bluebacked Speller",
-            "Fish and visitors smell after three days.--Benjamin Franklin",
-            "If God loved you as much as you love Him, where would you be?",
-            "The path that cuases the godly to stand will cause the wicked to stumble.",
-            "When he has tested me I will come forth as gold.--Job 23:10",
-            "Every bird that upward swings bears the cross upon its wing.--J. Neale"
-        ]
-    },
-    "H-1": {
-        "words": [
-            "his",
-            "just",
-            "about",
-            "much",
-            "ball",
-            "law",
-            "lay",
-            "soft",
-            "path",
-            "as",
-            "lone",
-            "alone",
-            "one",
-            "food",
-            "five",
-            "led",
-            "year",
-            "house",
-            "way",
-            "some"
-        ],
-        "sentences": [
-            "God is always true to His Word and His Name.",
-            "Just because you can does not mean you should.",
-            "He who goes about as a talebearer reveals secrets.",
-            "He who is thankful for little things enjoys much.",
-            "Can we play ball today?",
-            "A law is better unmade that unkept.--Henry Smith",
-            "I will both lay me down in peace and sleep.",
-            "A soft answer turns away wrath, but harsh words stir up anger.--Proverbs 15:1",
-            "God doesn't always smooth the path, but sometimes he puts springs in the wagons.",
-            "What looks dark in the distance may brighten as I draw near.--Mary G. Brainard",
-            "A lone bird flew over the beach.",
-            "Tis better to be alone than in bad company.--George Washington",
-            "Saying is one thing, and doing is another.--Aesop",
-            "Food, water, clothes--everything that Midas touched turned to gold.",
-            "Five pennies are worth on nickel.",
-            "The boy led the cat home.",
-            "Nobody outgrows Scripture; the Book widens and deepens with each year.--Spurgeon",
-            "Every wise woman builds her house.--King Solomon, Proverbs 14:1",
-            "The Lord knows the way that I take.--Job 23:10",
-            "Read some to me today."
-        ]
-    },
-    "H-2": {
-        "words": [
-            "call",
-            "row",
-            "salt",
-            "belong",
-            "bring",
-            "bite",
-            "get",
-            "send",
-            "coat",
-            "tell",
-            "how",
-            "yard",
-            "low",
-            "other",
-            "men",
-            "apple",
-            "well",
-            "late",
-            "that",
-            "them"
-        ],
-        "sentences": [
-            "He who pays the piper can call the tune.",
-            "Pray to God, but row for the shore.--Russian Proverb",
-            "The salt shaker is empty.",
-            "Little ones to Him belong. They are weak, but He is strong.--Anna Warner",
-            "I will bring a salad to the picnic.",
-            "Don't bite the hand that feeds you.--Aesop",
-            "The best way to get even is to forget.",
-            "Can you send the child over the hill?",
-            "The old, red coat belongs to me.",
-            "Be wiser than other people, if you can, but do not tell them so.--Phillip",
-            "To know how to use knowledge is to have wisdom.--Spurgeon",
-            "Shut the gate and keep the hogs out of the yard.--Websters Bluebacked Speller",
-            "Be it high or be it low, there is no place I can go where God can never find me.",
-            "Children rarely play at being other children.--David Holloway",
-            "The best men are at best only men.",
-            "Good things to eat are berries, nuts, and an apple so sweet.",
-            "It shall be well with them that fear God.",
-            "The boy was late today.",
-            "Taste and see that the LORD is good!--King David, Psalm 34:8",
-            "You took good things for granted; now you must earn them again.--G. Washington"
-        ]
-    },
-    "I-1": {
-        "words": [
-            "white",
-            "paper",
-            "cut",
-            "its",
-            "it's, as in, it is",
-            "sick",
-            "gave",
-            "give",
-            "free",
-            "back",
-            "thing",
-            "roll",
-            "stone",
-            "foot",
-            "dance",
-            "lift",
-            "page",
-            "after",
-            "show",
-            "thank"
-        ],
-        "sentences": [
-            "The United States flag is red, white and blue.",
-            "Could you help me paper my bedroom wall?",
-            "Better be pruned to grow that cut up to burn.--J. Trapp",
-            "His dish, her dish, and its dish are all dirty.",
-            "It's a little bit the fiddle, but lots more who holds the bow.--Wilburn Wilson",
-            "He that eats until he is sick must fast until he is well.--Hebrew proverb",
-            "Job did not say, \"The Lord gave, and the devil took away.\"--T.Watson",
-            "Give me liberty or give me death.--Patrick Henry",
-            "You shall know the truth, and the truth shall make you free.--Apostle John, John 8:32",
-            "I do not pray for a lighter load, but for a stronger back.--P. Brooks",
-            "It is one thing to be tempted, another thing to fall.--William Shakespeare",
-            "Roll on, thou deep and dark blue ocean, roll!--the English poet, Byron",
-            "A stone is heavy...but a fool's wrath is heavier.--King Solomon, Proverbs 27:3",
-            "If you don't place your foot on the rope you'll never cross the chasm.--L. Smith",
-            "Come dance as you go on light fantastic toe.",
-            "God asked Job, \"Can you lift your voice to the clouds and demand that they rain?",
-            "The world is a great book and those who never leave home read only a page.--Augustine",
-            "You shall not go after other gods.-- Deut. 6:14",
-            "Outside show is a poor substitute for inner worth.--Aesop. The Vain Crow",
-            "It is good to thank the LORD.--Psalm 92:1"
-        ]
-    }
-};
+const inventoryCSV = `Serial Number,Name,Finishs,Avg Size,Qty,Location
+10304-36,TAJ MAHAL,ISB,95" X 78",51 SF / 1 SLAB,Memphis
+10308-30,TAJ MAHAL,ISB,123" X 81",69 SF / 1 SLAB,Nashville
+10308-38,TAJ MAHAL,ISB,135" X 80",74 SF / 1 SLAB,Nashville
+10316-40,TAJ MAHAL,ISB,128" X 81",71 SF / 1 SLAB,ATL
+10316-47,TAJ MAHAL,ISB,128" X 81",71 SF / 1 SLAB,ATL
+10316-48,TAJ MAHAL,ISB,128" X 81",71 SF / 1 SLAB,ATL
+10316-49,TAJ MAHAL,ISB,128" X 81",71 SF / 1 SLAB,ATL
+10316-52,TAJ MAHAL,ISB,128" X 81",71 SF / 1 SLAB,ATL
+10325-21,TAJ MAHAL,ISB,130" X 79",71 SF / 1 SLAB,Memphis
+10325-25,TAJ MAHAL,ISB,130" X 79",71 SF / 1 SLAB,Memphis
+10494-3,TAJ MAHAL,ISB,127" X 80",70 SF / 1 SLAB,Nashville
+10494-4,TAJ MAHAL,ISB,127" X 80",70 SF / 1 SLAB,Nashville
+10494-5,TAJ MAHAL,ISB,127" X 80",70 SF / 1 SLAB,Nashville
+10494-6,TAJ MAHAL,ISB,127" X 80",70 SF / 1 SLAB,Nashville
+10494-7,TAJ MAHAL,ISB,127" X 80",70 SF / 1 SLAB,Nashville
+10561-37,TAJ MAHAL,ISB,127" X 80",70 SF / 1 SLAB,Nashville
+10746-7,TAJ MAHAL,ISB,133" X 78",72 SF / 1 SLAB,Memphis
+10755-26,TAJ MAHAL,ISB,130" X 76",68 SF / 1 SLAB,Memphis
+10755-27,TAJ MAHAL,ISB,130" X 76",68 SF / 1 SLAB,Memphis
+10792-1,TAJ MAHAL,ISB,129" X 78",69 SF / 1 SLAB,Nashville
+10944-25,TAJ MAHAL,ISB,134" X 80",74 SF / 1 SLAB,Houston
+10944-26,TAJ MAHAL,ISB,134" X 80",74 SF / 1 SLAB,Houston
+10944-3,TAJ MAHAL,ISB,126" X 73",63 SF / 1 SLAB,Nashville
+10944-4,TAJ MAHAL,ISB,126" X 73",63 SF / 1 SLAB,Nashville
+10967-13,TAJ MAHAL,ISB,127" X 77",67 SF / 1 SLAB,Nashville
+10967-21,TAJ MAHAL,ISB,127" X 76",66 SF / 1 SLAB,Nashville
+10967-22,TAJ MAHAL,ISB,127" X 76",66 SF / 1 SLAB,ATL
+10967-26,TAJ MAHAL,ISB,127" X 76",66 SF / 1 SLAB,Nashville
+10974-37,TAJ MAHAL,ISB,133" X 79",72 SF / 1 SLAB,Nashville
+10979-15,TAJ MAHAL,ISB,125" X 71",61 SF / 1 SLAB,Nashville
+10979-16,TAJ MAHAL,ISB,125" X 77",66 SF / 1 SLAB,Nashville
+10979-17,TAJ MAHAL,ISB,125" X 70",60 SF / 1 SLAB,Nashville
+10979-25,TAJ MAHAL,ISB,125" X 67",57 SF / 1 SLAB,Nashville
+10979-26,TAJ MAHAL,ISB,125" X 67",57 SF / 1 SLAB,Nashville
+10979-27,TAJ MAHAL,ISB,125" X 67",57 SF / 1 SLAB,Nashville
+10979-28,TAJ MAHAL,ISB,125" X 67",57 SF / 1 SLAB,Nashville
+10979-29,TAJ MAHAL,ISB,124" X 59",50 SF / 1 SLAB,Nashville
+10979-33,TAJ MAHAL,ISB,125" X 77",66 SF / 1 SLAB,Nashville
+10979-36,TAJ MAHAL,ISB,133" X 78",72 SF / 1 SLAB,ATL
+10979-37,TAJ MAHAL,ISB,133" X 78",72 SF / 1 SLAB,ATL
+10979-38,TAJ MAHAL,ISB,133" X 78",72 SF / 1 SLAB,ATL
+10979-39,TAJ MAHAL,ISB,133" X 78",72 SF / 1 SLAB,ATL
+10979-40,TAJ MAHAL,ISB,133" X 78",72 SF / 1 SLAB,ATL
+11122-24,TAJ MAHAL,ISB,135" X 81",75 SF / 1 SLAB,ATL
+11122-25,TAJ MAHAL,ISB,125" X 65",56 SF / 1 SLAB,ATL
+11122-26,TAJ MAHAL,ISB,125" X 81",69 SF / 1 SLAB,ATL
+11122-27,TAJ MAHAL,ISB,125" X 81",69 SF / 1 SLAB,ATL
+11122-28,TAJ MAHAL,ISB,125" X 81",69 SF / 1 SLAB,ATL
+11122-29,TAJ MAHAL,ISB,125" X 81",69 SF / 1 SLAB,ATL
+11122-30,TAJ MAHAL,ISB,125" X 81",69 SF / 1 SLAB,ATL
+11122-31,TAJ MAHAL,ISB,125" X 81",69 SF / 1 SLAB,ATL
+11273-15,TAJ MAHAL,ISB,130" X 80",72 SF / 1 SLAB,ATL
+11273-16,TAJ MAHAL,ISB,130" X 80",72 SF / 1 SLAB,ATL
+11273-17,TAJ MAHAL,ISB,130" X 80",72 SF / 1 SLAB,ATL
+11273-18,TAJ MAHAL,ISB,130" X 80",72 SF / 1 SLAB,ATL
+11273-19,TAJ MAHAL,ISB,130" X 80",72 SF / 1 SLAB,ATL
+11273-20,TAJ MAHAL,ISB,130" X 80",72 SF / 1 SLAB,ATL
+11273-21,TAJ MAHAL,ISB,130" X 80",72 SF / 1 SLAB,ATL
+11273-23,TAJ MAHAL,ISB,136" X 80",75 SF / 1 SLAB,ATL
+11273-25,TAJ MAHAL,ISB,136" X 80",75 SF / 1 SLAB,ATL
+11273-26,TAJ MAHAL,ISB,136" X 80",75 SF / 1 SLAB,ATL
+11273-27,TAJ MAHAL,ISB,136" X 80",75 SF / 1 SLAB,ATL
+11273-28,TAJ MAHAL,ISB,136" X 80",75 SF / 1 SLAB,ATL
+11273-29,TAJ MAHAL,ISB,136" X 80",75 SF / 1 SLAB,ATL
+11273-30,TAJ MAHAL,ISB,136" X 80",75 SF / 1 SLAB,ATL
+11411-1,TAJ MAHAL,ISB,124" X 79",68 SF / 1 SLAB,Memphis
+11452-1,TAJ MAHAL,ISB,135" X 76",70 SF / 1 SLAB,Houston
+11452-10,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-11,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-12,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-13,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-14,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-15,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-16,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-17,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-18,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-19,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-2,TAJ MAHAL,ISB,135" X 76",70 SF / 1 SLAB,Houston
+11452-20,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-21,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-22,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-23,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-24,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-25,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-26,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-27,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-28,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-29,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-3,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-30,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-35,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-4,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-5,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-6,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-7,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-8,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11452-9,TAJ MAHAL,ISB,134" X 76",70 SF / 1 SLAB,Houston
+11455-22,TAJ MAHAL,ISB,128" X 76",67 SF / 1 SLAB,Nashville
+11455-36,TAJ MAHAL,ISB,128" X 75",66 SF / 1 SLAB,Nashville
+11455-38,TAJ MAHAL,ISB,128" X 76",67 SF / 1 SLAB,Nashville
+11597-1,TAJ MAHAL,ISB,132" X 76",69 SF / 1 SLAB,Memphis
+11597-10,TAJ MAHAL,ISB,131" X 75",68 SF / 1 SLAB,Memphis
+11597-11,TAJ MAHAL,ISB,132" X 75",68 SF / 1 SLAB,Memphis
+11597-12,TAJ MAHAL,ISB,131" X 75",68 SF / 1 SLAB,Memphis
+11597-13,TAJ MAHAL,ISB,130" X 74",66 SF / 1 SLAB,Memphis
+11597-14,TAJ MAHAL,ISB,131" X 75",68 SF / 1 SLAB,Memphis
+11597-15,TAJ MAHAL,ISB,132" X 75",68 SF / 1 SLAB,Memphis
+11597-16,TAJ MAHAL,ISB,133" X 75",69 SF / 1 SLAB,Memphis
+11597-19,TAJ MAHAL,ISB,133" X 75",69 SF / 1 SLAB,Memphis
+11597-2,TAJ MAHAL,ISB,132" X 76",69 SF / 1 SLAB,Memphis
+11597-20,TAJ MAHAL,ISB,133" X 75",69 SF / 1 SLAB,Memphis
+11597-21,TAJ MAHAL,ISB,133" X 75",69 SF / 1 SLAB,Memphis
+11597-22,TAJ MAHAL,ISB,133" X 75",69 SF / 1 SLAB,Memphis
+11597-23,TAJ MAHAL,ISB,133" X 75",69 SF / 1 SLAB,Memphis
+11597-24,TAJ MAHAL,ISB,131" X 75",68 SF / 1 SLAB,Memphis
+11597-7,TAJ MAHAL,ISB,131" X 76",69 SF / 1 SLAB,Memphis
+11597-8,TAJ MAHAL,ISB,131" X 75",68 SF / 1 SLAB,Memphis
+11597-9,TAJ MAHAL,ISB,131" X 75",68 SF / 1 SLAB,Memphis
+6354-11,TAJ MAHAL,ISB,129" X 81",72 SF / 1 SLAB,Houston
+9582-29,TAJ MAHAL,ISB,129" X 81",72 SF / 1 SLAB,Houston
+9777-32,TAJ MAHAL,ISB,120" X 79",65 SF / 1 SLAB,Nashville
+9921-19,TAJ MAHAL,ISB,128" X 80",71 SF / 1 SLAB,Nashville`;
 
+// =====================================
+// CONVERT CSV TO STONE RECORDS
+// =====================================
 
-// ====================================
-// VARIABLES
-// ====================================
+const stones = inventoryCSV
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map(line => {
+        const parts = line.split(",");
 
-let currentLesson = "";
+        return {
+            serial: parts[0],
+            name: parts[1],
+            finish: parts[2],
+            size: parts[3],
+            qty: parts[4],
+            location: parts[5]
+        };
+    });
 
-let wordStates = [];
+// =====================================
+// CREATE FILTER DROPDOWNS
+// =====================================
 
-const homePage = document.getElementById("homePage");
-const lessonPage = document.getElementById("lessonPage");
-const wordList = document.getElementById("wordList");
+function populateFilters() {
 
+    const locations = [
+        ...new Set(stones.map(stone => stone.location))
+    ].sort();
 
-// ====================================
-// CREATE LESSON BUTTONS
-// ====================================
+    const names = [
+        ...new Set(stones.map(stone => stone.name))
+    ].sort();
 
-const lessonGrid = document.getElementById("lessonGrid");
+    const locationFilter =
+        document.getElementById("locationFilter");
 
-Object.keys(lessons).forEach(letter => {
+    const nameFilter =
+        document.getElementById("nameFilter");
 
-    const button = document.createElement("button");
+    locations.forEach(location => {
+        const option = document.createElement("option");
+        option.value = location;
+        option.textContent = location;
+        locationFilter.appendChild(option);
+    });
 
-    button.className = "lesson-button";
-    button.textContent = letter;
-
-    button.onclick = () => openLesson(letter);
-
-    lessonGrid.appendChild(button);
-
-});
-
-
-// ====================================
-// OPEN LESSON
-// ====================================
-
-function openLesson(letter) {
-
-    currentLesson = letter;
-
-    homePage.classList.add("hidden");
-    lessonPage.classList.remove("hidden");
-
-    document.getElementById("lessonTitle").textContent =
-        "Lesson " + letter;
-
-    document.getElementById("completeMessage").textContent = "";
-
-    wordStates = lessons[letter].words.map(word => ({
-
-        word: word,
-        answer: "",
-        attempts: 0,
-        correct: false,
-        checked: false
-
-    }));
-
-    renderWords();
-
+    names.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        nameFilter.appendChild(option);
+    });
 }
 
+// =====================================
+// DISPLAY INVENTORY
+// =====================================
 
-// ====================================
-// RETURN HOME
-// ====================================
+function displayInventory(data) {
 
-function goHome() {
+    const body = document.getElementById("inventoryBody");
+    const count = document.getElementById("resultCount");
 
-    speechSynthesis.cancel();
+    body.innerHTML = "";
 
-    lessonPage.classList.add("hidden");
-    homePage.classList.remove("hidden");
+    count.textContent =
+        data.length + " profiles found";
 
-}
+    if (data.length === 0) {
 
+        body.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No stone profiles found.
+                </td>
+            </tr>
+        `;
 
-// ====================================
-// LISTEN TO WORD
-// ====================================
-
-function speakText(text) {
-
-    if (!window.speechSynthesis) {
-        alert("Speech is not supported in this browser.");
         return;
     }
 
-    speechSynthesis.cancel();
+    data.forEach(stone => {
 
-    const speech = new SpeechSynthesisUtterance(text);
+        const row = document.createElement("tr");
 
-    speech.lang = "en-US";
-    speech.rate = 0.8;
+        [
+            stone.serial,
+            stone.name,
+            stone.finish,
+            stone.size,
+            stone.qty,
+            stone.location
+        ].forEach((value, index) => {
 
-    // Select a male voice
-    const voices = speechSynthesis.getVoices();
+            const cell = document.createElement("td");
 
-    const maleVoice = voices.find(voice =>
-        /David|Mark|Guy|Christopher|Eric|Alex/i.test(voice.name)
-        && voice.lang === "en-US"
-    );
+            cell.textContent = value;
 
-    if (maleVoice) {
-        speech.voice = maleVoice;
-    }
+            if (index === 0) {
+                cell.className = "serial";
+            }
 
-    speechSynthesis.speak(speech);
-}
-
-function listen(index) {
-    speakText(wordStates[index].word);
-}
-
-function listenToSentence(index) {
-    const sentence = lessons[currentLesson].sentences[index];
-    speakText(sentence);
-}
-
-
-// ====================================
-// DISPLAY ALL WORDS
-// ====================================
-
-function renderWords() {
-
-    wordList.innerHTML = "";
-
-    wordStates.forEach((state, index) => {
-
-        const row = document.createElement("div");
-
-        row.className = "word-row";
-
-
-        // STATUS
-
-        const status = document.createElement("div");
-
-        status.className = "status";
-
-        if (state.correct) {
-
-            status.classList.add("correct");
-            status.textContent = "✓";
-
-        } else if (state.checked) {
-
-            status.classList.add("wrong");
-            status.textContent = "WRONG";
-
-        }
-
-        row.appendChild(status);
-
-
-        // INDIVIDUAL CHECK BUTTON
-
-        if (state.checked && !state.correct) {
-
-            const retry = document.createElement("button");
-
-            retry.className = "retry-button";
-            retry.textContent = "CHECK";
-
-            retry.onclick = () => checkOne(index);
-
-            row.appendChild(retry);
-
-        }
-
-
-        // INPUT ALWAYS STAYS VISIBLE
-
-        const input = document.createElement("input");
-
-        input.className = "word-input";
-
-        input.type = "text";
-        input.placeholder = "Type spelling...";
-        input.autocomplete = "off";
-        input.autocapitalize = "none";
-        input.spellcheck = false;
-
-        input.value = state.answer;
-
-        input.disabled = state.correct;
-
-        input.addEventListener("input", event => {
-
-            state.answer = event.target.value;
+            row.appendChild(cell);
 
         });
 
-        row.appendChild(input);
+        body.appendChild(row);
 
+    });
+}
 
-        // LISTEN BUTTON
+// =====================================
+// SEARCH AND FILTER INVENTORY
+// =====================================
 
-        const listenButton = document.createElement("button");
+function searchInventory() {
 
-        listenButton.className = "listen-button";
+    const search = document
+        .getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
 
-        listenButton.textContent = "🔊";
+    const location =
+        document.getElementById("locationFilter").value;
 
-        listenButton.title = "Listen to word";
+    const name =
+        document.getElementById("nameFilter").value;
 
-        listenButton.onclick = () => listen(index);
+    const filtered = stones.filter(stone => {
 
-        row.appendChild(listenButton);
+        const matchesSerial =
+            stone.serial.toLowerCase().includes(search);
 
-        // SENTENCE BUTTON
-        const sentenceButton = document.createElement("button");
+        const matchesLocation =
+            !location || stone.location === location;
 
-        sentenceButton.className = "sentence-button";
-        sentenceButton.textContent = "Sentence";
-        sentenceButton.title = "Listen to the word in a sentence";
-        sentenceButton.onclick = () => listenToSentence(index);
+        const matchesName =
+            !name || stone.name === name;
 
-        row.appendChild(sentenceButton);
-
-
-        // ADD ROW TO PAGE
-
-        const wrapper = document.createElement("div");
-
-        wrapper.appendChild(row);
-
-
-        // COLORED LETTERS AFTER SECOND WRONG ATTEMPT
-
-        if (
-            state.checked &&
-            !state.correct &&
-            state.attempts >= 2
-        ) {
-
-            const letters = document.createElement("div");
-
-            letters.className = "result-letters";
-
-            const target = state.word.toLowerCase();
-
-            const answer = state.answer.toLowerCase();
-
-            for (let i = 0; i < answer.length; i++) {
-
-                const span = document.createElement("span");
-
-                span.textContent = answer[i];
-
-                if (answer[i] === target[i]) {
-
-                    span.className = "good-letter";
-
-                } else {
-
-                    span.className = "bad-letter";
-
-                }
-
-                letters.appendChild(span);
-
-            }
-
-            wrapper.appendChild(letters);
-
-        }
-
-        wordList.appendChild(wrapper);
+        return (
+            matchesSerial &&
+            matchesLocation &&
+            matchesName
+        );
 
     });
 
-    updateProgress();
-
+    displayInventory(filtered);
 }
 
+// =====================================
+// CLEAR ALL FILTERS
+// =====================================
 
-// ====================================
-// CHECK ALL WORDS
-// ====================================
+function resetFilters() {
 
-function checkAll() {
+    document.getElementById("searchInput").value = "";
 
-    wordStates.forEach((state, index) => {
+    document.getElementById("locationFilter").value = "";
 
-        if (!state.correct) {
+    document.getElementById("nameFilter").value = "";
 
-            evaluateWord(index);
-
-        }
-
-    });
-
-    renderWords();
-
+    searchInventory();
 }
 
+// =====================================
+// INITIALIZE WEBSITE
+// =====================================
 
-// ====================================
-// CHECK ONE WORD
-// ====================================
-
-function checkOne(index) {
-
-    evaluateWord(index);
-
-    renderWords();
-
-}
-
-
-// ====================================
-// COMPARE SPELLING
-// ====================================
-
-function evaluateWord(index) {
-
-    const state = wordStates[index];
-
-    if (state.correct) return;
-
-    state.attempts++;
-
-    const answer = state.answer.trim().toLowerCase();
-
-    const target = state.word.toLowerCase();
-
-    state.checked = true;
-
-    if (answer === target) {
-
-        state.correct = true;
-
-    }
-
-}
-
-
-// ====================================
-// UPDATE PROGRESS
-// ====================================
-
-function updateProgress() {
-
-    const completed = wordStates.filter(
-        state => state.correct
-    ).length;
-
-    document.getElementById("progress").textContent =
-        completed + " / 20";
-
-
-    if (completed === 20) {
-
-        document.getElementById("completeMessage").textContent =
-            "🎉 Excellent! You completed Lesson " +
-            currentLesson + "!";
-
-    } else {
-
-        document.getElementById("completeMessage").textContent = "";
-
-    }
-
-}
+populateFilters();
+displayInventory(stones);
 
 </script>
 
-<footer style="
-    text-align: center;
-    color: #999;
-    font-size: 12px;
-    padding: 20px 0 10px;
-">
-    Build 1.0.4
-</footer>
-
 </body>
 </html>
+
